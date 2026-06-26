@@ -1,0 +1,37 @@
+[project]
+name = "book-explorer-backend"
+version = "0.1.0"
+description = "Book Explorer API — Django + DRF backend"
+authors = [{ name = "Almin Islamovic", email = "almin.islamovic@gmail.com" }]
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "django (>=5.2,<5.3)",
+    "djangorestframework (>=3.16,<4.0)",
+    "djangorestframework-simplejwt (>=5.3,<6.0)",
+    "django-filter (>=24.3,<26.0)",
+    "django-cors-headers (>=4.4,<5.0)",
+    "dj-database-url (>=2.2,<3.0)",
+    "python-dotenv (>=1.0,<2.0)",
+]
+
+[tool.poetry]
+package-mode = false
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.3"
+pytest-django = "^4.9"
+
+[tool.poetry.group.postgres]
+optional = true
+
+[tool.poetry.group.postgres.dependencies]
+# Enable with: poetry install --with postgres   (only needed for a Postgres DATABASE_URL)
+"psycopg" = { version = "^3.2", extras = ["binary"] }
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["tests.py", "test_*.py"]
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"
