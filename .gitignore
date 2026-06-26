@@ -12,6 +12,7 @@ backend/.env
 node_modules/
 frontend/dist/
 *.local
+*.tsbuildinfo
 
 # ---- Editors / OS ----
 .vscode/
